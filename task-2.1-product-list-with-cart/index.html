@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product list with cart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+
+    <section class="products">
+      <h1 class="title">Desserts</h1>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <aside class="cart is-empty" id="cart-panel">
+      <h2 class="cart-title">Your Cart (<span id="cart-count">0</span>)</h2>
+
+      <p class="cart-empty">🍰<br>Your added items will appear here</p>
+
+      <div class="cart-content">
+        <ul class="cart-list" id="cart-list"></ul>
+
+        <p class="cart-total">
+          <span>Order Total</span>
+          <span class="total-value" id="cart-total">$0.00</span>
+        </p>
+
+
+        <button class="red-button" data-action="confirm">Confirm Order</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <p class="modal-check">✓</p>
+    <h2 class="modal-title" id="modal-title">Order Confirmed</h2>
+    <p class="modal-text">We hope you enjoy your food!</p>
+
+    <div class="order-summary">
+      <ul class="order-list" id="order-list"></ul>
+      <p class="order-total">
+        <span>Order Total</span>
+        <span class="total-value" id="order-total">$0.00</span>
+      </p>
+    </div>
+
+    <button class="red-button" data-action="reset">Start New Order</button>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
