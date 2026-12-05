@@ -1,7 +1,10 @@
+//save only the productID and the quantity
 const cart = {};
 
 const money = (n) => "$" + n.toFixed(2);
 
+
+//normal selectors
 const productGrid = document.querySelector("#product-grid");
 const cartPanel = document.querySelector("#cart-panel");
 const cartCount = document.querySelector("#cart-count");
@@ -11,13 +14,16 @@ const modal = document.querySelector("#modal");
 const orderList = document.querySelector("#order-list");
 const orderTotal = document.querySelector("#order-total");
 
+//default image for products
 const default_image = "./assets/images/product_not.png";
 
 
+//render the products list and cart after changes
 function render() {
   productGrid.innerHTML = PRODUCTS.map((p) => {
     const qty = cart[p.id] || 0;
 
+    //check if products is already in the cart or not + assign the action IDs to each button.
     const control = qty
       ? `<div class="quantity-control">
            <button class="quantity-button" data-action="minus" data-id="${p.id}"  aria-label="Decrease ${p.name}">−</button>
@@ -41,15 +47,18 @@ function render() {
       </article>`;
   }).join("");
 
+  //get the selected products to add in the cart.
   const items = PRODUCTS.filter((p) => cart[p.id]);
   let count = 0;
   let total = 0;
 
+  //loop over selected items and add count and the total for each selected item.
   cartList.innerHTML = items.map((p) => {
     const qty = cart[p.id];
     count += qty;
     total += qty * p.price;
 
+    //create the items cart with the total price abd remove button.
     return `
       <li class="cart-item">
         <div>
@@ -63,6 +72,7 @@ function render() {
       </li>`;
   }).join("");
 
+  //create the order conformation list with the full details.
   orderList.innerHTML = items.map((p) => `
     <li class="order-item">
       <img class="order-thumb" src="${p.image}" alt="" onerror="this.onerror=null; this.src='${default_image}'">
@@ -79,6 +89,8 @@ function render() {
   cartPanel.classList.toggle("is-empty", count === 0);
 }
 
+
+//check for every click on the DOM and check its emitted value to handle the action. 
 document.addEventListener("click", (event) => {
   const button = event.target.closest("[data-action]");
   if (!button) return;
