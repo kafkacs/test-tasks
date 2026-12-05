@@ -20,11 +20,11 @@ function render() {
 
     const control = qty
       ? `<div class="quantity-control">
-           <button class="quantity-button" data-action="minus" data-id="${p.id}" data-key="m-${p.id}" aria-label="Decrease ${p.name}">−</button>
+           <button class="quantity-button" data-action="minus" data-id="${p.id}"  aria-label="Decrease ${p.name}">−</button>
            <span>${qty}</span>
-           <button class="quantity-button" data-action="plus" data-id="${p.id}" data-key="a-${p.id}" aria-label="Increase ${p.name}">+</button>
+           <button class="quantity-button" data-action="plus" data-id="${p.id}"  aria-label="Increase ${p.name}">+</button>
          </div>`
-      : `<button class="add-button" data-action="add" data-id="${p.id}" data-key="a-${p.id}">Add to Cart</button>`;
+      : `<button class="add-button" data-action="add" data-id="${p.id}">Add to Cart</button>`;
 
     return `
       <article class="product-card">
@@ -59,13 +59,13 @@ function render() {
             <span class="item-total">${money(qty * p.price)}</span>
           </p>
         </div>
-        <button class="remove-button" data-action="remove" data-id="${p.id}" data-key="r-${p.id}" aria-label="Remove ${p.name}">×</button>
+        <button class="remove-button" data-action="remove" data-id="${p.id}" aria-label="Remove ${p.name}">×</button>
       </li>`;
   }).join("");
 
   orderList.innerHTML = items.map((p) => `
     <li class="order-item">
-      <img class="order-thumb" src="${p.image}" alt="">
+      <img class="order-thumb" src="${p.image}" alt="" onerror="this.onerror=null; this.src='${default_image}'">
       <div class="order-info">
         <p class="order-name">${p.name}</p>
         <p class="order-details"><span class="order-qty">${cart[p.id]}x</span> @ ${money(p.price)}</p>
@@ -83,19 +83,19 @@ document.addEventListener("click", (event) => {
   const button = event.target.closest("[data-action]");
   if (!button) return;
 
+  console.log(button.dataset.action, button.dataset.id);
+
   const action = button.dataset.action;
   const id = Number(button.dataset.id);
-  let focusKey = button.dataset.key; 
 
   if (action === "add" || action === "plus") {
     cart[id] = (cart[id] || 0) + 1;
-  }
+  } 
 
   if (action === "minus") {
     cart[id]--;
     if (cart[id] === 0) {
       delete cart[id];
-      focusKey = "a-" + id; 
     }
   }
 
@@ -114,10 +114,6 @@ document.addEventListener("click", (event) => {
 
   render();
 
-  if (focusKey) {
-    const next = document.querySelector(`[data-key="${focusKey}"]`);
-    if (next) next.focus();
-  }
 });
 
 render();
